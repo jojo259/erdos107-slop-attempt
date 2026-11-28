@@ -1,0 +1,41 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{erdos107-paper}[2026/11/28 Shared manuscript layout]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\RequirePackage[a4paper,margin=24mm]{geometry}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage[colorlinks,pdfusetitle]{hyperref}
+
+\definecolor{erdosink}{HTML}{243746}
+\definecolor{erdoslink}{HTML}{315B70}
+\definecolor{erdosrule}{HTML}{CCD5DC}
+\hypersetup{linkcolor=erdoslink,citecolor=erdoslink,urlcolor=erdoslink}
+
+\linespread{1.03}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlist{topsep=3pt,itemsep=1pt,parsep=0pt,partopsep=0pt}
+\pagestyle{plain}
+
+\let\erdos@subtitle\@empty
+\newcommand{\papersubtitle}[1]{\gdef\erdos@subtitle{#1}}
+
+\renewcommand{\maketitle}{%
+  \begingroup
+  \raggedright
+  {\color{erdosink}\bfseries\fontsize{22}{26}\selectfont\@title\par}%
+  \ifx\erdos@subtitle\@empty\else
+    \vspace{2pt}{\large\erdos@subtitle\par}%
+  \fi
+  \vspace{4pt}{\small\@date\par}%
+  \vspace{4pt}{\color{erdosrule}\rule{\linewidth}{0.5pt}\par}%
+  \endgroup
+  \vspace{8pt}%
+}
+
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.8ex \@plus -0.6ex \@minus -.2ex}%
+  {1ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{erdosink}}}

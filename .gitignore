@@ -1,0 +1,6 @@
+/.es7-lean-deps/
+/.lake/
+/release/
+__pycache__/
+*.olean
+*.ilean
